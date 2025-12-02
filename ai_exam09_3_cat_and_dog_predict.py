@@ -5,7 +5,7 @@ import glob
 
 categories = ['cat', 'dog']
 
-model = load_model('./cat_and_dog_binary_classification_0.8687999844551086.h5')
+model = load_model('./cat_and_dog_binary_classification_0.8615999817848206.h5')
 model.summary()
 
 img_dir = '/media/user13/data/cat_dog/train/'

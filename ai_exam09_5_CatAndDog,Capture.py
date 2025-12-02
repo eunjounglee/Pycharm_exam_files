@@ -18,27 +18,35 @@ class Exam(QWidget, from_window):
         # 조상 class init
         self.path = None
         self.setupUi(self)
-        self.model = load_model('./cat_and_dog_binary_classification_0.8687999844551086.h5')
+        self.model = load_model('./cat_and_dog_binary_classification_0.8615999817848206.h5')
         self.pushButton.clicked.connect(self.button_slot)
         # button을 실행하면 button_slot과 연결됨
         # signal slot system
         # 경로추적은 OS의 파일매니저를 쓰면 된다!
         # 운영체제가 제공해주는 기본적인 기능들을 응용프로그램 이라고 한다.
     def button_slot(self):
-        capture = cv2.VideoCapture()
+        capture = cv2.VideoCapture(0)
+
         capture.set(cv2.CAP_PROP_FRAME_WIDTH,640)
         capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 640)
         flag = True
         while flag:
+            print('debug01')
             ret,frame = capture.read()
+            cv2.imwrite('./capture.png', frame)
+            print('debug02')
             cv2.imshow('VidioFrame', frame)
+            print('debug03')
 
             key = cv2.waitKey(33)
             if key == 27:
                 flag = False
 
+            pixmap = QPixmap('./capture.png')
+            self.label.setPixmap(pixmap)
+
         try:
-            img = Image.open(self.path[0])
+            img = Image.open('./capture.png')
             img = img.convert('RGB')
             img = img.resize((64,64))
             data = np.asarray(img)

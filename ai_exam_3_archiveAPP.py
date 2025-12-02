@@ -17,7 +17,7 @@ class Exam(QWidget, from_window):
         # 조상 class init
         self.path = None
         self.setupUi(self)
-        self.model = load_model('./spec_rotor_0.9789915680885315.h5')
+        self.model = load_model('./spec_rotor_0.9854.h5')
         self.pushButton.clicked.connect(self.button_slot)
         # button을 실행하면 button_slot과 연결됨
         # signal slot system

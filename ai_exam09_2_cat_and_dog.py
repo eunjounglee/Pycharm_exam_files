@@ -42,7 +42,7 @@ fit_hist = model.fit(X_train, Y_train, batch_size=64, epochs=100, validation_spl
 
 score = model.evaluate(X_test,Y_test)
 print('Evaluation loss: ', score[0])
-print('Evaluation accuracy : ', score[0])
+print('Evaluation accuracy : ', score[1])
 
 model.save('./cat_and_dog_binary_classification_{}.h5'.format(score[1]))
 plt.plot(fit_hist.history['loss'], label = 'loss')
